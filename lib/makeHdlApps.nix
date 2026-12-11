@@ -148,6 +148,10 @@ let
       pkgs.rsync
       pkgs.openssh
     ];
+    # The generated script shares config vars between the synth and impl
+    # runners; IMPL_TCL is intentionally unused here. SC2029 is about the
+    # remote heredoc, which is deliberate.
+    excludeShellChecks = [ "SC2034" "SC2029" ];
     text =
       configVars
       + commonRuntime
@@ -168,6 +172,7 @@ let
       pkgs.rsync
       pkgs.openssh
     ];
+    excludeShellChecks = [ "SC2034" "SC2029" ];
     text =
       configVars
       + commonRuntime
